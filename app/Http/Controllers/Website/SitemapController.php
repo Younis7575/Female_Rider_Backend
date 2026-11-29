@@ -10,7 +10,7 @@ class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
-        $urls = collect(['website.home', 'website.about', 'website.safety', 'website.drive', 'website.faq', 'website.contact'])
+        $urls = collect(['website.home', 'website.about', 'website.trusted', 'website.safety', 'website.drive', 'website.faq', 'website.contact'])
             ->map(fn (string $name) => ['loc' => route($name), 'lastmod' => null]);
 
         CmsPage::query()->where('is_published', true)->get(['slug', 'updated_at'])

@@ -50,6 +50,11 @@ return [
 
     // Free / OpenStreetMap-based providers (no card required). Used when no Google key is set.
     // WhatsApp Business Cloud API (Meta). driver "log" writes messages to the log instead of sending.
+    'agora' => [
+        'app_id' => env('AGORA_APP_ID'),
+        'app_certificate' => env('AGORA_APP_CERTIFICATE'),
+    ],
+
     'whatsapp' => [
         'driver' => env('WHATSAPP_DRIVER', 'log'),
         'token' => env('WHATSAPP_ACCESS_TOKEN'),

@@ -9,6 +9,7 @@
     $support = config('femalerider.support', []);
     $nav = [
         ['label' => 'How it works', 'href' => route('website.home').'#how-it-works', 'active' => false],
+        ['label' => 'Why Trusted?', 'href' => route('website.trusted'), 'active' => request()->routeIs('website.trusted')],
         ['label' => 'Safety', 'href' => route('website.safety'), 'active' => request()->routeIs('website.safety')],
         ['label' => 'Drive with us', 'href' => route('website.drive'), 'active' => request()->routeIs('website.drive')],
         ['label' => 'About', 'href' => route('website.about'), 'active' => request()->routeIs('website.about')],
@@ -128,6 +129,7 @@
                             <h2 class="font-sans text-sm font-semibold tracking-wide text-white">Company</h2>
                             <ul class="mt-4 space-y-3 text-sm">
                                 <li><a class="hover:text-white" href="{{ route('website.about') }}">About us</a></li>
+                                <li><a class="hover:text-white" href="{{ route('website.trusted') }}">Why Trusted?</a></li>
                                 <li><a class="hover:text-white" href="{{ route('website.safety') }}">Safety</a></li>
                                 <li><a class="hover:text-white" href="{{ route('website.drive') }}">Drive with us</a></li>
                                 <li><a class="hover:text-white" href="{{ route('website.contact') }}">Contact</a></li>

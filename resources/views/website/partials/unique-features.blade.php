@@ -6,10 +6,11 @@
         ['mail', 'One-time code on every login', 'Accounts are protected with a password and a fresh 6-digit code emailed to you each time you log in, so nobody else can get into your account.', 'For everyone'],
         ['key', 'Trip PIN before you ride', 'A 4-digit PIN is generated for every trip. The driver can only start the ride after you tell her your PIN, so you always get into the right vehicle.', 'For riders'],
         ['clock', 'No new rides after 10 PM', 'For everyone’s safety, no new rides can be booked or accepted between 10 PM and 6 AM. Trips that started earlier are finished as normal.', 'For everyone'],
+        ['phone', 'Private in-app calls & chat', 'Rider and driver can chat and call each other inside the app after an offer is accepted. Phone numbers are never shared.', 'For everyone'],
         ['share', 'Live trip sharing', 'Send a private link so your family can follow your ride on a map until you arrive.', 'For riders'],
         ['sos', 'One-tap SOS', 'One tap alerts the FemaleRider safety team with your trip details and live location.', 'For everyone'],
         ['wallet', 'First 5 rides commission-free', 'New drivers keep 100% of the fare on their first 5 rides. After that, a small, transparent commission.', 'For drivers'],
-        ['star', 'Two-way ratings', 'Riders and drivers rate every trip, keeping the community respectful and safe.', 'For everyone'],
+        ['headset', 'Support whenever you need it', 'Reach our support team from the app any time, by ticket, WhatsApp, phone or email, including about a specific trip.', 'For everyone'],
     ];
 @endphp
 <section id="unique-safety" class="section scroll-mt-20 {{ $dark ?? false ? 'bg-ink text-white relative isolate overflow-hidden' : '' }}">

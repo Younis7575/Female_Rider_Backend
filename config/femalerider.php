@@ -103,6 +103,7 @@ return [
         'hours' => env('SUPPORT_HOURS', 'Daily 08:00–23:00 PKT'),
         'phone' => env('SUPPORT_PHONE', '+92-000-0000000'),
         'email' => env('SUPPORT_EMAIL', 'support@femalerider.example'),
+        'whatsapp' => env('SUPPORT_WHATSAPP', ''),
     ],
 
     'admin' => [

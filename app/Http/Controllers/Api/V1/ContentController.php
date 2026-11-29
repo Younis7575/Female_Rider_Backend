@@ -45,7 +45,12 @@ class ContentController extends Controller
             'location' => config('femalerider.location'),
             'trip' => ['pin_length' => config('femalerider.trip.pin_length'), 'customer_free_cancel_seconds' => (int) config('femalerider.trip.customer_free_cancel_seconds')],
             'dispatch' => ['request_ttl_seconds' => config('femalerider.dispatch.request_ttl_seconds'), 'offer_ttl_seconds' => config('femalerider.dispatch.offer_ttl_seconds')],
-            'support' => config('femalerider.support'),
+            'support' => array_merge(config('femalerider.support'), array_filter([
+                'phone' => SystemSetting::get('support.phone'),
+                'whatsapp' => SystemSetting::get('support.whatsapp'),
+                'email' => SystemSetting::get('support.email'),
+                'hours' => SystemSetting::get('support.hours'),
+            ])),
             'realtime' => $this->realtimeConfig(),
             'documents' => [
                 'required' => DriverProfile::REQUIRED_DOCUMENTS,

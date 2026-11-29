@@ -4,48 +4,62 @@
 
 @section('content')
     {{-- HERO --}}
-    <section class="relative isolate overflow-hidden bg-brand-soft">
-        <div aria-hidden="true" class="pointer-events-none absolute top-24 -right-40 -z-10 size-[640px] rounded-full bg-crimson-100/60 blur-3xl"></div>
-        <div class="container-site grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pt-24 lg:pb-28">
-            <div class="lg:col-span-6 xl:col-span-6">
-                <span class="eyebrow">
-                    <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-crimson-500 opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-crimson-600"></span></span>
-                    Women-only rides · Pakistan
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+        {{-- glow + grid backdrop --}}
+        <div aria-hidden="true" class="pointer-events-none absolute -top-48 left-1/2 -z-10 size-[900px] -translate-x-1/2 rounded-full bg-crimson-600/25 blur-[120px]"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[520px] rounded-full bg-crimson-800/40 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);"></div>
+
+        <div class="container-site grid items-center gap-16 pt-16 pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-28 lg:pb-32">
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/85 backdrop-blur">
+                    <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span></span>
+                    Pakistan’s women-only ride app · Now on Android
                 </span>
-                <h1 class="mt-6 text-[2.75rem] leading-[1.03] font-extrabold sm:text-6xl lg:text-[4.25rem]">
-                    Rides by women,<br><span class="text-gradient">for women.</span>
+                <h1 class="mt-7 text-white text-[2.9rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-[4.6rem]">
+                    The safest way<br>for women to <span class="bg-gradient-to-r from-crimson-300 via-crimson-400 to-rose-200 bg-clip-text text-transparent">ride.</span>
                 </h1>
-                <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-                    FemaleRider connects women riders with verified women drivers. Name a fair price, pick the offer you like, and ride with a trip PIN and live sharing built in.
+                <p class="mt-7 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
+                    Every rider and every driver is a CNIC-verified woman. Your guardian gets live location on WhatsApp, every pickup needs a trip PIN, and you choose the fare.
                 </p>
-                <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a href="{{ route('website.download.android') }}" class="btn-primary !px-7 !py-3.5 text-base">Get the app</a>
-                    <a href="{{ route('website.drive') }}" class="btn-ghost !px-7 !py-3.5 text-base">Become a driver @include('website.partials.icon', ['name' => 'arrow-right', 'class' => 'size-4'])</a>
+                <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ route('website.download.android') }}" class="group inline-flex items-center justify-center gap-2 rounded-full bg-crimson-600 px-8 py-4 text-base font-bold text-white shadow-[0_18px_40px_-12px_rgba(200,16,46,0.75)] transition hover:-translate-y-0.5 hover:bg-crimson-500">
+                        @include('website.partials.icon', ['name' => 'play', 'class' => 'size-4']) Download for Android
+                    </a>
+                    <a href="{{ route('website.trusted') }}" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-base font-semibold text-white backdrop-blur transition hover:bg-white/10">
+                        Why women trust us @include('website.partials.icon', ['name' => 'arrow-right', 'class' => 'size-4 transition group-hover:translate-x-0.5'])
+                    </a>
                 </div>
-                <dl class="mt-12 grid max-w-xl grid-cols-1 gap-5 sm:grid-cols-3">
-                    @foreach ([['users', 'Women only', 'Riders and drivers'], ['tag', 'Fares you set', 'Offer, counter, choose'], ['key', 'PIN pickup', 'No PIN, no trip']] as [$ico, $t, $d])
-                        <div class="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2">
-                            <dt class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-crimson-600 shadow-soft">@include('website.partials.icon', ['name' => $ico])</dt>
-                            <dd><span class="block text-sm font-bold text-ink">{{ $t }}</span><span class="block text-sm text-ink-soft">{{ $d }}</span></dd>
-                        </div>
+                <ul class="mt-12 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                    @foreach ([['id', 'CNIC verified'], ['users', 'Guardian alerts'], ['key', 'Trip PIN'], ['clock', 'No rides after 10 PM']] as [$ico, $t])
+                        <li class="flex items-center gap-2.5 text-sm font-semibold text-white/85">
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-crimson-300">@include('website.partials.icon', ['name' => $ico, 'class' => 'size-4'])</span>{{ $t }}
+                        </li>
                     @endforeach
-                </dl>
+                </ul>
             </div>
 
-            <div class="relative lg:col-span-6 xl:col-span-5 xl:col-start-8" aria-hidden="true">
-                <div class="absolute inset-x-6 top-8 bottom-0 -z-10 rounded-[3rem] bg-brand-gradient sm:inset-x-14"></div>
-                <div class="mx-auto w-full max-w-[320px] pt-2">
+            <div class="relative lg:col-span-5" aria-hidden="true">
+                <div class="absolute inset-x-8 top-10 bottom-4 -z-10 rounded-[3rem] bg-gradient-to-b from-crimson-500/40 to-crimson-900/10 blur-2xl"></div>
+                <div class="mx-auto w-full max-w-[310px] drop-shadow-[0_40px_60px_rgba(0,0,0,0.55)]">
                     @include('website.partials.phone-mock')
                 </div>
-                <div class="absolute top-24 -left-2 hidden rounded-2xl bg-white p-4 shadow-lift sm:block lg:-left-6">
-                    <p class="text-xs font-medium text-ink/50">Trip PIN</p>
-                    <p class="mt-1 flex gap-1.5 font-display text-xl font-extrabold tracking-widest text-crimson-700">
-                        @foreach ([4, 8, 2, 7] as $d)<span class="flex size-8 items-center justify-center rounded-lg bg-crimson-50">{{ $d }}</span>@endforeach
+                <div class="absolute top-16 -left-3 hidden w-60 rounded-2xl border border-white/10 bg-ink/85 p-4 shadow-2xl backdrop-blur-xl sm:block lg:-left-10">
+                    <div class="flex items-center gap-2.5">
+                        <span class="flex size-9 items-center justify-center rounded-full bg-[#25D366] text-white">@include('website.partials.icon', ['name' => 'chat', 'class' => 'size-4'])</span>
+                        <span><span class="block text-xs font-bold text-white">WhatsApp · Guardian</span><span class="block text-[11px] text-white/60">just now</span></span>
+                    </div>
+                    <p class="mt-2.5 text-[13px] leading-snug text-white/85">Aliza started a trip. Live location: <span class="text-emerald-300">maps.google.com/…</span></p>
+                </div>
+                <div class="absolute right-0 bottom-28 hidden rounded-2xl border border-white/10 bg-ink/85 p-4 shadow-2xl backdrop-blur-xl sm:block lg:-right-6">
+                    <p class="text-[11px] font-semibold tracking-wider text-white/60 uppercase">Trip PIN</p>
+                    <p class="mt-1.5 flex gap-1.5 font-display text-lg font-extrabold">
+                        @foreach ([4, 8, 2, 7] as $d)<span class="flex size-8 items-center justify-center rounded-lg bg-white text-crimson-700">{{ $d }}</span>@endforeach
                     </p>
                 </div>
-                <div class="absolute right-0 bottom-16 hidden items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 shadow-lift sm:flex lg:-right-4">
-                    <span class="flex size-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">@include('website.partials.icon', ['name' => 'share'])</span>
-                    <span><span class="block text-sm font-bold text-ink">Trip shared</span><span class="block text-xs text-ink/55">Your sister is following live</span></span>
+                <div class="absolute -bottom-2 left-6 hidden items-center gap-3 rounded-2xl border border-white/10 bg-ink/85 p-3 pr-5 shadow-2xl backdrop-blur-xl sm:flex">
+                    <span class="flex size-9 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300">@include('website.partials.icon', ['name' => 'badge', 'class' => 'size-5'])</span>
+                    <span><span class="block text-sm font-bold text-white">Verified woman driver</span><span class="block text-xs text-white/60">CNIC + selfie approved</span></span>
                 </div>
             </div>
         </div>

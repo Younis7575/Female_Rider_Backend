@@ -18,6 +18,7 @@ Route::name('website.')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/safety', [PageController::class, 'safety'])->name('safety');
+    Route::get('/why-trusted', [PageController::class, 'trusted'])->name('trusted');
     Route::get('/drive', [PageController::class, 'drive'])->name('drive');
     Route::get('/faq', [PageController::class, 'faq'])->name('faq');
     Route::get('/download/android', [AppDownloadController::class, 'android'])

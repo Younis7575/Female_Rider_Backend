@@ -33,6 +33,11 @@ class PageController extends Controller
         ]);
     }
 
+    public function trusted(): View
+    {
+        return view('website.pages.trusted');
+    }
+
     public function safety(): View
     {
         return view('website.pages.safety');

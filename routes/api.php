@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\RatingController;
 use App\Http\Controllers\Api\V1\RideController;
 use App\Http\Controllers\Api\V1\SafetyController;
 use App\Http\Controllers\Api\V1\SupportController;
+use App\Http\Controllers\Api\V1\TripCallController;
 use App\Http\Controllers\Api\V1\TripChatController;
 use App\Http\Controllers\Api\V1\TripController;
 use App\Http\Controllers\Api\V1\VerificationController;
@@ -148,6 +149,9 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('trips/{trip}/messages', [TripChatController::class, 'index']);
         Route::post('trips/{trip}/messages', [TripChatController::class, 'store'])->middleware('throttle:chat');
         Route::post('trips/{trip}/messages/read', [TripChatController::class, 'read']);
+        Route::post('trips/{trip}/call', [TripCallController::class, 'start'])->middleware('throttle:chat');
+        Route::post('trips/{trip}/call/answer', [TripCallController::class, 'answer']);
+        Route::post('trips/{trip}/call/end', [TripCallController::class, 'end']);
 
         // Payments & refunds
         Route::get('payments', [PaymentController::class, 'index']);

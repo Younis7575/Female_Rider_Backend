@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\TripStatus;
+use App\Services\Calls\TripCallService;
 use App\Services\Dispatch\DriverPresenceService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -66,6 +67,8 @@ class TripResource extends JsonResource
                 'enabled' => $active,
                 'unread' => $t->messages()->where('sender_id', '!=', $viewer->id)->whereNull('read_at')->count(),
             ] : null,
+            'call' => $role && $t->status->isActive() ? app(TripCallService::class)->current($t) : null,
+            'calls_enabled' => $role !== null && app(TripCallService::class)->enabled(),
             'my_rating' => optional($t->ratings->firstWhere('rater_id', $viewer?->id))->score,
             // Rating the other person gave the viewer on this trip (hidden ones excluded).
             'their_rating' => $viewer ? optional($t->ratings->first(fn ($r) => $r->ratee_id === $viewer->id && $r->moderation_status !== 'hidden'))->score : null,
