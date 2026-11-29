@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\PlacesController;
 use App\Http\Controllers\Api\V1\RatingController;
 use App\Http\Controllers\Api\V1\RideController;
 use App\Http\Controllers\Api\V1\SafetyController;
+use App\Http\Controllers\Api\V1\StaffController;
 use App\Http\Controllers\Api\V1\SupportController;
 use App\Http\Controllers\Api\V1\TripCallController;
 use App\Http\Controllers\Api\V1\TripChatController;
@@ -46,6 +47,21 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::post('auth/register/verify', [EmailAuthController::class, 'verifyRegistration'])->middleware('throttle:otp-verify');
     Route::post('auth/login', [EmailAuthController::class, 'login'])->middleware('throttle:otp');
     Route::post('auth/login/verify', [EmailAuthController::class, 'verifyLogin'])->middleware('throttle:otp-verify');
+    Route::post('auth/staff/verify', [StaffController::class, 'verify'])->middleware('throttle:otp-verify');
+
+    // Customer-support staff (CSR) app
+    Route::middleware(['auth:sanctum', 'staff', 'throttle:api'])->prefix('staff')->group(function () {
+        Route::get('me', [StaffController::class, 'me']);
+        Route::post('logout', [StaffController::class, 'logout']);
+        Route::post('devices', [StaffController::class, 'registerDevice']);
+        Route::delete('devices', [StaffController::class, 'removeDevice']);
+        Route::get('tickets', [StaffController::class, 'tickets']);
+        Route::get('tickets/{ticket}', [StaffController::class, 'show']);
+        Route::post('tickets/{ticket}/messages', [StaffController::class, 'reply'])->middleware('throttle:chat');
+        Route::post('tickets/{ticket}/claim', [StaffController::class, 'claim']);
+        Route::post('tickets/{ticket}/close', [StaffController::class, 'close']);
+        Route::post('tickets/{ticket}/reopen', [StaffController::class, 'reopen']);
+    });
     Route::post('auth/email-otp/resend', [EmailAuthController::class, 'resend'])->middleware('throttle:otp');
     Route::post('auth/password/forgot', [EmailAuthController::class, 'forgot'])->middleware('throttle:otp');
     Route::post('auth/password/reset', [EmailAuthController::class, 'reset'])->middleware('throttle:otp-verify');

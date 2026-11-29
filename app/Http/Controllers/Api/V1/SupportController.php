@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\SupportTicketResource;
 use App\Models\SupportTicket;
 use App\Models\Trip;
+use App\Services\Support\SupportDesk;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -47,6 +48,8 @@ class SupportController extends Controller
             'attachment_path' => $request->file('attachment')?->store("support/{$ticket->reference}", 'local'),
         ]);
 
+        app(SupportDesk::class)->alertAgents($ticket, 'New support ticket', ($user->name ?? 'A user').': '.$ticket->subject);
+
         return ApiResponse::created(new SupportTicketResource($ticket->load('messages', 'trip')), 'Ticket created. Reference '.$ticket->reference);
     }
 
@@ -73,6 +76,7 @@ class SupportController extends Controller
             'attachment_path' => $request->file('attachment')?->store("support/{$ticket->reference}", 'local'),
         ]);
         $ticket->update(['status' => 'open']);
+        app(SupportDesk::class)->alertAgents($ticket, 'New reply on '.$ticket->reference, ($request->user()->name ?? 'User').': '.str($data['message'])->limit(80));
 
         return ApiResponse::ok(new SupportTicketResource($ticket->load('messages', 'trip')), 'Reply sent.');
     }

@@ -2,6 +2,7 @@
 
 use App\Exceptions\BusinessRuleException;
 use App\Http\Middleware\EnsureAccountActive;
+use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\Idempotency;
 use App\Http\Middleware\SecurityHeaders;
 use App\Support\ApiResponse;
@@ -33,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'account.active' => EnsureAccountActive::class,
+            'staff' => EnsureStaff::class,
             'idempotency' => Idempotency::class,
         ]);
         $middleware->append(SecurityHeaders::class);

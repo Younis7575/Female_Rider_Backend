@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use App\Support\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
@@ -13,6 +14,10 @@ class EnsureAccountActive
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
+        if ($user && ! $user instanceof User) {
+            // Staff tokens are only valid on /staff endpoints.
+            return ApiResponse::error('Not allowed.', 'forbidden', 403);
+        }
         if ($user && in_array($user->account_status, ['suspended', 'deleted'], true)) {
             return ApiResponse::error(
                 $user->account_status === 'suspended' ? 'Your account is suspended. '.($user->suspension_reason ?? 'Please contact support.') : 'This account has been deleted.',

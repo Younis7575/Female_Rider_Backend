@@ -6,10 +6,12 @@ use App\Enums\EligibilityStatus;
 use App\Exceptions\BusinessRuleException;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
+use App\Models\AdminUser;
 use App\Models\AuditLog;
 use App\Models\User;
 use App\Models\UserRole;
 use App\Services\Auth\OtpService;
+use App\Services\Support\SupportDesk;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -103,6 +105,13 @@ class EmailAuthController extends Controller
         ]);
         $user = $this->findByLogin($data['login']);
         if (! $user || ! $user->password || ! Hash::check($data['password'], $user->password)) {
+            // Customer-support staff sign in to the app with the email/password the admin gave them.
+            $staff = str_contains($data['login'], '@') ? AdminUser::query()->where('email', strtolower(trim($data['login'])))->first() : null;
+            if ($staff && Hash::check($data['password'], $staff->password) && SupportDesk::isAgent($staff)) {
+                $sent = $this->otp->issue($staff->email, 'staff_login', $request->ip());
+
+                return ApiResponse::ok($this->otpPayload($staff->email, $sent) + ['purpose' => 'staff_login'], 'We sent a login code to your email.');
+            }
             throw new BusinessRuleException('Incorrect email/phone or password.', 'invalid_credentials', 422);
         }
         $this->assertCanSignIn($user);
@@ -150,9 +159,16 @@ class EmailAuthController extends Controller
     {
         $data = $request->validate([
             'email' => ['required', 'string', 'email'],
-            'purpose' => ['required', 'in:register,login,reset'],
+            'purpose' => ['required', 'in:register,login,reset,staff_login'],
         ]);
         $email = strtolower(trim($data['email']));
+        if ($data['purpose'] === 'staff_login') {
+            if (SupportDesk::isAgent(AdminUser::query()->where('email', $email)->first())) {
+                return ApiResponse::ok($this->otpPayload($email, $this->otp->issue($email, 'staff_login', $request->ip())), 'A new code has been sent to your email.');
+            }
+
+            return ApiResponse::ok(['email' => $this->mask($email)], 'If the email is registered, a new code has been sent.');
+        }
         $user = User::query()->where('email', $email)->first();
         $ok = $user && match ($data['purpose']) {
             'register' => ! $user->email_verified_at,

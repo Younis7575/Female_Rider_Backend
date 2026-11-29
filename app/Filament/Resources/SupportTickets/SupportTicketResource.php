@@ -3,9 +3,8 @@
 namespace App\Filament\Resources\SupportTickets;
 
 use App\Filament\Concerns\AuthorizesWithPermission;
-use App\Models\AdminUser;
 use App\Models\SupportTicket;
-use App\Services\Notifications\NotificationService;
+use App\Services\Support\SupportDesk;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ViewAction;
@@ -13,6 +12,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Components\ViewEntry;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
@@ -47,7 +47,7 @@ class SupportTicketResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        $n = SupportTicket::query()->where('status', 'open')->count();
+        $n = SupportTicket::query()->where('status', 'open')->count(); // waiting for a support reply
 
         return $n ? (string) $n : null;
     }
@@ -66,12 +66,15 @@ class SupportTicketResource extends Resource
                 TextEntry::make('created_at')->dateTime(),
                 TextEntry::make('subject')->columnSpanFull()->weight('bold'),
             ]),
+            Section::make('Conversation')->schema([
+                ViewEntry::make('messages')->hiddenLabel()->view('filament.support.ticket-chat'),
+            ]),
         ]);
     }
 
     public static function table(Table $table): Table
     {
-        return $table->defaultSort('updated_at', 'desc')->modifyQueryUsing(fn ($query) => $query->with('user', 'assignee'))->columns([
+        return $table->poll('15s')->defaultSort('updated_at', 'desc')->modifyQueryUsing(fn ($query) => $query->with('user', 'assignee'))->columns([
             TextColumn::make('reference')->searchable()->weight('bold'),
             TextColumn::make('subject')->limit(40)->searchable(),
             TextColumn::make('user.name')->label('From'),
@@ -90,30 +93,43 @@ class SupportTicketResource extends Resource
 
     public static function viewHeaderActions(): array
     {
+        $desk = fn () => app(SupportDesk::class);
+        $agent = fn () => auth('admin')->user();
+
         return [
-            Action::make('reply')->icon(Heroicon::OutlinedChatBubbleLeft)->color('primary')->visible(fn () => static::canManage())
+            Action::make('reply')->label('Reply')->icon(Heroicon::OutlinedChatBubbleLeft)->color('primary')
+                ->visible(fn ($record) => static::canManage() && $record->status !== 'closed')
                 ->schema([
-                    Textarea::make('body')->required()->rows(5),
+                    Textarea::make('body')->label('Message')->required()->rows(5)->autofocus(),
                     Toggle::make('internal')->label('Internal note (not visible to user)'),
-                    Select::make('status')->options(['awaiting_user' => 'Awaiting user', 'pending' => 'Pending (internal)', 'resolved' => 'Resolved', 'closed' => 'Closed'])->default('awaiting_user'),
                 ])
-                ->action(function ($record, array $data) {
-                    $record->messages()->create(['sender_type' => 'admin', 'sender_id' => auth('admin')->id(), 'body' => $data['body'], 'is_internal' => (bool) $data['internal']]);
-                    $record->update(['status' => $data['status'], 'assigned_admin_id' => $record->assigned_admin_id ?? auth('admin')->id(), 'resolved_at' => in_array($data['status'], ['resolved', 'closed']) ? now() : null]);
-                    if (! $data['internal']) {
-                        app(NotificationService::class)->send($record->user, 'support.reply', 'Support replied', 'New reply on ticket '.$record->reference, ['ticket_id' => $record->reference, 'screen' => 'support_ticket']);
-                    }
+                ->action(function ($record, array $data) use ($desk, $agent) {
+                    $desk()->reply($agent(), $record, $data['body'], (bool) $data['internal']);
                     Notification::make()->title('Reply sent')->success()->send();
                 }),
-            Action::make('assign')->icon(Heroicon::OutlinedUserPlus)->color('gray')->visible(fn () => static::canManage())
-                ->schema([Select::make('admin_id')->options(fn () => AdminUser::query()->where('is_active', true)->pluck('name', 'id'))->required()])
+            Action::make('claim')->label('Assign to me')->icon(Heroicon::OutlinedUserPlus)->color('gray')
+                ->visible(fn ($record) => static::canManage() && $record->assigned_admin_id !== auth('admin')->id() && $record->status !== 'closed')
+                ->action(fn ($record) => $desk()->claim($agent(), $record)),
+            Action::make('close')->label('Close ticket')->icon(Heroicon::OutlinedCheckCircle)->color('success')
+                ->visible(fn ($record) => static::canManage() && $record->status !== 'closed')
+                ->schema([Textarea::make('note')->label('Closing message to the user (optional)')->rows(3)])
+                ->action(function ($record, array $data) use ($desk, $agent) {
+                    $desk()->close($agent(), $record, $data['note'] ?? null);
+                    Notification::make()->title('Ticket closed')->success()->send();
+                }),
+            Action::make('reopen')->label('Reopen')->icon(Heroicon::OutlinedArrowPath)->color('warning')
+                ->visible(fn ($record) => static::canManage() && $record->status === 'closed')
+                ->requiresConfirmation()
+                ->action(fn ($record) => $desk()->reopen($agent(), $record)),
+            Action::make('assign')->label('Assign to…')->icon(Heroicon::OutlinedUsers)->color('gray')->visible(fn ($record) => static::canManage() && $record->status !== 'closed')
+                ->schema([Select::make('admin_id')->options(fn () => app(SupportDesk::class)->agents()->pluck('name', 'id'))->required()])
                 ->action(fn ($record, array $data) => $record->update(['assigned_admin_id' => $data['admin_id']])),
         ];
     }
 
     public static function getRelations(): array
     {
-        return [RelationManagers\MessagesRelationManager::class];
+        return [];
     }
 
     public static function getPages(): array
