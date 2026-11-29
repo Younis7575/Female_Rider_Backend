@@ -69,7 +69,7 @@ class DriverController extends Controller
 
         return [
             'guardian_name' => [$required && ($standalone || blank($existing?->guardian_name)) ? 'required' : 'nullable', 'string', 'max:80'],
-            'guardian_relationship' => ['nullable', 'string', 'max:30'],
+            'guardian_relationship' => [$required && blank($existing?->guardian_relationship) ? 'required' : 'nullable', 'string', 'max:30'],
             'guardian_whatsapp' => [$required && ! $hasNumber ? 'required' : 'nullable', 'string', 'regex:/^\+?[\d\s\-]{10,16}$/'],
             'guardian_consent' => [$required && ! $existing?->guardian_consent_at ? 'accepted' : 'nullable', 'boolean'],
             'guardian_alerts_enabled' => ['nullable', 'boolean'],

@@ -64,6 +64,7 @@ class NegotiationService
      */
     public function driverOffer(User $driver, RideRequest $ride, ?float $amount = null, ?float $floor = null): RideOffer
     {
+        app(RideCurfew::class)->assertOpen();
         $this->assertDriverCanNegotiate($driver, $ride);
         $floor = $floor ?? $ride->proposed_fare;
         $amount = Money::round($amount ?? $floor, 5);
@@ -269,6 +270,7 @@ class NegotiationService
      */
     public function assign(RideOffer $offer, User $actor, string $actorRole): Trip
     {
+        app(RideCurfew::class)->assertOpen();
         $lock = Cache::lock("assign:ride:{$offer->ride_request_id}", 10);
         if (! $lock->get()) {
             throw new BusinessRuleException('This ride is being assigned. Please wait.', 'assignment_in_progress', 409);

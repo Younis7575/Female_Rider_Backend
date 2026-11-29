@@ -25,7 +25,7 @@ class GuardianAlertService
     public function queueForTrip(Trip $trip, string $event): ?GuardianAlert
     {
         $profile = $trip->driver?->driverProfile;
-        if (! config('femalerider.guardian.enabled') || ! $profile || ! $profile->hasGuardian() || ! $profile->guardian_alerts_enabled) {
+        if (! config('femalerider.guardian.enabled') || ! $profile || blank($profile->guardian_whatsapp) || ! $profile->guardian_alerts_enabled) {
             return null;
         }
 

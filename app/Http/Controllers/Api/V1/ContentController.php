@@ -8,6 +8,7 @@ use App\Models\DriverProfile;
 use App\Models\Faq;
 use App\Models\SystemSetting;
 use App\Models\VehicleCategory;
+use App\Services\Rides\RideCurfew;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -35,6 +36,8 @@ class ContentController extends Controller
                 ['code' => '+44', 'iso' => 'GB', 'name' => 'United Kingdom', 'flag' => '🇬🇧'],
                 ['code' => '+1', 'iso' => 'US', 'name' => 'United States', 'flag' => '🇺🇸'],
             ],
+            'curfew' => app(RideCurfew::class)->toArray(),
+            'free_commission_rides' => (int) SystemSetting::get('driver.free_commission_rides', 5),
             'otp' => ['length' => config('femalerider.otp.length'), 'resend_seconds' => config('femalerider.otp.resend_cooldown_seconds')],
             'vehicle_categories' => VehicleCategory::query()->where('is_active', true)->orderBy('sort_order')->get(['id', 'name', 'slug', 'icon', 'capacity', 'description']),
             'cancel_reasons' => config('femalerider.cancel_reasons'),

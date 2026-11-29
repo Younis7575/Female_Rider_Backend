@@ -65,6 +65,10 @@ class PlatformConfigSeeder extends Seeder
             ['payments.manual.max_amount', 100000, 'payments', 'integer', 'Maximum manual payment (PKR)'],
             ['driver.min_age', 18, 'driver', 'integer', 'Minimum driver age'],
             ['driver.min_balance', -500, 'driver', 'integer', 'Lowest balance (PKR) a driver may have and still go online; below this she must top up via JazzCash'],
+            ['driver.free_commission_rides', 5, 'driver', 'integer', 'Number of first completed rides a new driver keeps 100% of the fare (no commission)'],
+            ['rides.curfew_enabled', true, 'rides', 'boolean', 'Block new rides at night (trips already assigned can finish)'],
+            ['rides.curfew_start', '22:00', 'rides', 'string', 'Night curfew start (HH:MM, Pakistan time)'],
+            ['rides.curfew_end', '06:00', 'rides', 'string', 'Night curfew end (HH:MM, Pakistan time)'],
             ['trip.enforce_arrival_radius', false, 'trip', 'boolean', 'Require driver to be near pickup to mark arrival'],
         ];
         foreach ($settings as [$key, $value, $group, $type, $desc]) {

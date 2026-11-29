@@ -42,12 +42,12 @@
             </div>
             <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
-                    ['users', 'Women-only passengers', 'Every rider has verified her phone and passed our eligibility review.'],
+                    ['users', 'Women-only passengers', 'Every rider verifies her email and her CNIC, and is approved by our team.'],
                     ['calendar', 'Total flexibility', 'Go online and offline whenever you like. No minimum hours.'],
                     ['scale', 'Fair, negotiable fares', 'See the rider’s offer upfront and accept, or counter with your own price.'],
                     ['trend', 'Transparent earnings', 'Commission is disclosed for your category and itemised on every trip.'],
-                    ['wallet', 'Easy payouts', 'Request payouts to your bank, JazzCash or Easypaisa account from the app.'],
-                    ['shield', 'Safety tools for you', 'Trip PIN, SOS and a support team during support hours — for drivers too.'],
+                    ['wallet', 'First 5 rides commission-free', 'Keep 100% of the fare on your first 5 rides. After that, a small commission is deducted from your prepaid balance.'],
+                    ['shield', 'Your guardian stays informed', 'Your guardian automatically receives your live location on WhatsApp when each trip starts and ends. No rides after 10 PM.'],
                 ] as [$ico, $t, $d])
                     <li class="reveal card">
                         <span class="flex size-12 items-center justify-center rounded-2xl bg-crimson-50 text-crimson-700">@include('website.partials.icon', ['name' => $ico, 'class' => 'size-6'])</span>
@@ -74,6 +74,7 @@
                     ['doc', 'Driving licence', 'Front and back of a valid licence for your vehicle type.'],
                     ['car', 'Vehicle registration', 'Registration documents for the vehicle you’ll drive.'],
                     ['camera', 'Photos', 'A clear profile photo of you and photos of your vehicle.'],
+                    ['users', 'Guardian details', 'Your guardian’s name, relationship and WhatsApp number. She receives your live location at trip start and end.'],
                 ] as [$ico, $t, $d])
                     <li class="flex gap-4 rounded-3xl bg-white p-6 shadow-soft">
                         <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-crimson-600 text-white">@include('website.partials.icon', ['name' => $ico, 'class' => 'size-6'])</span>

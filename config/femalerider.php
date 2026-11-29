@@ -62,6 +62,11 @@ return [
     | also runs a short-lived queue worker every minute.
     */
     // Guardian WhatsApp location alerts (driver picks up a rider / completes a ride).
+    'curfew' => [
+        'enabled' => (bool) env('RIDE_CURFEW_ENABLED', true),
+        'timezone' => 'Asia/Karachi',
+    ],
+
     'guardian' => [
         'enabled' => (bool) env('GUARDIAN_ALERTS_ENABLED', true),
         'required_for_drivers' => (bool) env('GUARDIAN_REQUIRED_FOR_DRIVERS', true),

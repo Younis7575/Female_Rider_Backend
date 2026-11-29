@@ -61,7 +61,7 @@ trait BuildsFemaleRiderWorld
             'payout_method' => 'jazzcash', 'payout_account_title' => $u->name, 'payout_account_number' => '03001234567',
         ]);
         $profile->user_id = $u->id;
-        $profile->forceFill(['status' => $status, 'submitted_at' => now(), 'approved_at' => $status === DriverStatus::Approved ? now() : null])->save();
+        $profile->forceFill(['guardian_name' => 'Ammi', 'guardian_relationship' => 'Mother', 'guardian_whatsapp' => '923001112233', 'guardian_alerts_enabled' => false, 'guardian_consent_at' => now(), 'status' => $status, 'submitted_at' => now(), 'approved_at' => $status === DriverStatus::Approved ? now() : null])->save();
         $vehicle = $profile->vehicles()->create([
             'vehicle_category_id' => $this->category($categorySlug)->id, 'make' => 'Toyota', 'model' => 'Yaris', 'color' => 'White',
             'year' => 2022, 'plate_number' => 'T-'.Str::upper(Str::random(6)), 'capacity' => 4,

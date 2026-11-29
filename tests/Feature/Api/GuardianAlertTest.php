@@ -104,6 +104,7 @@ class GuardianAlertTest extends TestCase
     {
         Queue::fake([SendGuardianAlert::class]);
         $driver = $this->makeDriver();
+        $driver->driverProfile->forceFill(['guardian_name' => null, 'guardian_relationship' => null, 'guardian_whatsapp' => null, 'guardian_alerts_enabled' => true])->save();
         $this->actingAs($driver, 'sanctum')->postJson('/api/v1/driver/guardian/test')->assertStatus(422)->assertJsonPath('error.code', 'guardian_missing');
         $this->actingAs($driver, 'sanctum')->putJson('/api/v1/driver/guardian', ['guardian_name' => 'Ayesha', 'guardian_whatsapp' => '12'])->assertStatus(422);
         $this->actingAs($driver, 'sanctum')->putJson('/api/v1/driver/guardian', ['guardian_name' => 'Ayesha', 'guardian_relationship' => 'Sister', 'guardian_whatsapp' => '0333-1112223', 'guardian_consent' => true])

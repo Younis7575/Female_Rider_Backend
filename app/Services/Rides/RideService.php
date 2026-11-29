@@ -95,6 +95,7 @@ class RideService
         if ($customer->activeTrip()) {
             throw new BusinessRuleException('You already have an active trip.', 'active_trip_exists', 409);
         }
+        app(RideCurfew::class)->assertOpen();
 
         if ($idempotencyKey && ($existing = RideRequest::query()->where('customer_id', $customer->id)->where('idempotency_key', $idempotencyKey)->first())) {
             return $existing;

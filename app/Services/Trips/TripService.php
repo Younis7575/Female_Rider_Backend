@@ -117,6 +117,11 @@ class TripService
 
             $final = round($trip->agreed_fare + $waiting, 2);
             $discount = $this->coupons->redeem($trip->rideRequest, $trip->id, $final);
+            $freeRides = (int) SystemSetting::get('driver.free_commission_rides', 5);
+            $commissionFree = (int) $trip->driver->driverProfile->completed_trips < $freeRides;
+            if ($commissionFree) {
+                $trip->commission_rate = 0;
+            }
             $commission = round($final * $trip->commission_rate / 100, 2);
             $earning = round($final - $commission, 2);
 
@@ -139,6 +144,7 @@ class TripService
                     'amount_due' => round($final - $discount, 2),
                     'commission_rate' => $trip->commission_rate,
                     'commission' => $commission,
+                    'commission_free_ride' => $commissionFree,
                     'driver_earning' => $earning,
                     'currency' => $trip->currency,
                 ],

@@ -108,7 +108,7 @@ class DriverOnboardingService
             }
         }
         if (config('femalerider.guardian.required_for_drivers') && ! $profile->hasGuardian()) {
-            $missing[] = 'guardian WhatsApp number';
+            $missing[] = 'guardian details (name, relationship, WhatsApp number)';
         }
         if (! $profile->primaryVehicle) {
             $missing[] = 'vehicle details';

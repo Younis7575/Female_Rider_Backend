@@ -78,39 +78,7 @@
     </section>
 
     {{-- SAFETY --}}
-    <section class="section relative isolate overflow-hidden bg-ink text-white">
-        <div aria-hidden="true" class="pointer-events-none absolute -top-40 -left-40 -z-10 size-[520px] rounded-full bg-crimson-700/30 blur-3xl"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -right-40 -bottom-40 -z-10 size-[520px] rounded-full bg-crimson-900/40 blur-3xl"></div>
-        <div class="container-site">
-            <div class="reveal grid gap-10 lg:grid-cols-2 lg:items-end">
-                <div>
-                    <span class="eyebrow-light">@include('website.partials.icon', ['name' => 'shield', 'class' => 'size-3.5']) Safety, by design</span>
-                    <h2 class="section-title text-white">Every trip has layers of protection.</h2>
-                </div>
-                <p class="text-lg leading-relaxed text-white/70">Safety isn’t a feature we bolted on — it’s why FemaleRider exists. Here’s what protects you on every ride.</p>
-            </div>
-            <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ([
-                    ['badge', 'Verified women drivers', 'Every driver’s identity, licence and vehicle documents are reviewed by a trained team member before she can go online.'],
-                    ['key', 'Trip PIN', 'A 4-digit PIN confirms you’re getting into the right vehicle. The driver cannot start the trip without it.'],
-                    ['share', 'Live trip sharing', 'Send a private link so family or friends can follow your ride on a map until you arrive.'],
-                    ['sos', 'In-app SOS', 'One tap alerts the FemaleRider safety team with your trip details and location, and texts your emergency contact if you’ve added one.'],
-                    ['headset', 'Safety team', 'Our safety team reviews alerts and reports during support hours, and follows up on every incident.'],
-                    ['star', 'Two-way ratings', 'Riders and drivers rate every trip, helping us keep the community respectful and safe.'],
-                ] as [$ico, $t, $d])
-                    <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur transition hover:border-crimson-400/40 hover:bg-white/[0.07]">
-                        <span class="flex size-12 items-center justify-center rounded-2xl bg-crimson-600/90 text-white">@include('website.partials.icon', ['name' => $ico, 'class' => 'size-6'])</span>
-                        <h3 class="mt-5 text-lg font-bold text-white">{{ $t }}</h3>
-                        <p class="mt-2 text-[15px] leading-relaxed text-white/65">{{ $d }}</p>
-                    </li>
-                @endforeach
-            </ul>
-            <div class="reveal mt-10 flex flex-col gap-4 rounded-3xl border border-crimson-400/30 bg-crimson-900/30 p-6 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm leading-relaxed text-white/80"><strong class="text-white">In an emergency, always call 15 first.</strong> FemaleRider’s safety tools support you, but they are not an emergency service and cannot guarantee a response time.</p>
-                <a href="{{ route('website.safety') }}" class="btn-light shrink-0">Explore safety</a>
-            </div>
-        </div>
-    </section>
+    @include('website.partials.unique-features', ['dark' => true])
 
     {{-- VEHICLE CATEGORIES --}}
     @if ($categories->isNotEmpty())

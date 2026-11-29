@@ -24,6 +24,7 @@ class TripLifecycleTest extends TestCase
     {
         $customer = $this->makeUser();
         $driver = $this->makeDriver();
+        $driver->driverProfile->forceFill(['completed_trips' => 5])->save(); // past the free rides
         [, $tripId] = $this->assignedTrip($customer, $driver);
         $trip = Trip::query()->where('uuid', $tripId)->first();
         $pin = $trip->pickup_pin;

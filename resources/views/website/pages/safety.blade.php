@@ -20,6 +20,8 @@
         </div>
     </div>
 
+    @include('website.partials.unique-features', ['onSafetyPage' => true])
+
     {{-- Before / during / after --}}
     <section class="section">
         <div class="container-site">

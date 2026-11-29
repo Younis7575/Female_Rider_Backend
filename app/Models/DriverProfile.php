@@ -123,6 +123,9 @@ class DriverProfile extends Model
         if (! $vehicle || $vehicle->status !== 'approved') {
             $issues[] = 'Vehicle is not approved.';
         }
+        if (config('femalerider.guardian.required_for_drivers') && ! $this->hasGuardian()) {
+            $issues[] = 'Add your guardian (name, relationship and WhatsApp number) – she receives your live location when trips start and end.';
+        }
 
         return $issues;
     }
@@ -134,6 +137,6 @@ class DriverProfile extends Model
 
     public function hasGuardian(): bool
     {
-        return filled($this->guardian_whatsapp) && filled($this->guardian_name);
+        return filled($this->guardian_whatsapp) && filled($this->guardian_name) && filled($this->guardian_relationship);
     }
 }
